@@ -1,0 +1,280 @@
+<div align="center">
+
+# RailCast
+
+### Machine learning for the journey ahead.
+
+Predict train arrival delays from historical running patterns, live observations, and station-level context.
+
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.6.1-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![Git LFS](https://img.shields.io/badge/Model_storage-Git_LFS-181717?style=flat-square&logo=git&logoColor=white)
+
+[Overview](#overview) · [ML model](#ml-model) · [Results](#evaluation-results) · [Quick start](#quick-start) · [API](#api-reference)
+
+</div>
+
+---
+
+## Overview
+
+**RailCast** is an end-to-end machine learning project for estimating Indian Railways train arrival delays. It brings together historical data preparation, regression experiments, a live prediction API, and interactive interfaces.
+
+The prediction task is **supervised regression**: estimate `delay_arrival_min`, a continuous delay in minutes. Where a scheduled arrival timestamp is available, the API also calculates an estimated arrival clock time.
+
+| Experience | What it provides | Entry point |
+| --- | --- | --- |
+| Live train predictor | Train lookup, timetable and live-status alignment, station selection, delay prediction | FastAPI + HTML/CSS/JavaScript, `src/main.py` |
+| ML experimentation | Data cleaning, feature engineering, model comparison, and saved evaluation outputs | `notebooks/` |
+
+### Highlights
+
+- **Live context:** combines timetable information with observed station delays.
+- **History-aware features:** uses previous arrival/departure delays and a rolling delay average.
+- **Station-level estimates:** predicts delay for a selected station on a supported route.
+- **India-local time handling:** processes timestamps in `Asia/Kolkata`, including journey day offsets.
+- **Inspectable ML artifacts:** includes notebooks, preprocessing mappings, saved models, and evaluation metadata.
+- **Versioned model storage:** large model binaries are managed through Git LFS.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Web interface] -->|GET /live| A[FastAPI]
+    A --> L[Live-status and timetable API]
+    L --> M[Match stations and reconcile observations]
+    M --> F[Build lag, route, and time features]
+    P[Preprocessing mappings] --> F
+    F --> R[Latest report in server memory]
+    U -->|POST /predict| R
+    R --> E[Encode and align 147 features]
+    E --> RF[Random Forest Regressor]
+    RF --> O[Predicted delay and arrival time]
+    O --> U
+```
+
+The live integration currently calls `api.irctc.dev` for live status and timetable data. It matches stops using distance, proximity, and station-name aliases before constructing model inputs. The frontend is served directly by FastAPI; no Node.js build is required.
+
+## ML model
+
+### Live prediction model
+
+The FastAPI application loads **`src/ml/model.pkl`**, a scikit-learn `RandomForestRegressor`. The following settings were inspected directly from the saved artifact:
+
+| Property | Value |
+| --- | --- |
+| Target | Arrival delay in minutes (`delay_arrival_min`) |
+| Estimator | Random Forest Regressor |
+| Trees | 100 |
+| Maximum tree depth | 20 |
+| Minimum samples to split / per leaf | 2 / 1 |
+| Split criterion | Squared error |
+| Bootstrap sampling | Enabled |
+| Features considered per split | `max_features=1.0` — all input features |
+| Random seed | 42 |
+| Input dimensions | 147: 16 non-station features + 131 station indicators |
+| Artifact size | Approximately 124.32 MiB, stored in Git LFS |
+| Runtime compatibility | Python 3.12 and scikit-learn 1.6.1 |
+
+Each tree learns nonlinear relationships between a train's context and its arrival delay. The forest averages predictions across its trees. The live model receives encoded tabular features directly, without a separate scaler.
+
+### Data and preprocessing
+
+The live-model workflow uses four train datasets: **12625, 16306, 16325, and 16346**. Its preprocessing documentation records **127,610 cleaned rows** after reported-row filtering, duplicate removal, and journey grouping. Training CSVs and notebook experiments are included under `notebooks/`.
+
+The preparation workflow includes:
+
+1. Filter usable reported observations and remove duplicate records.
+2. Order stops within train journeys before calculating historical features.
+3. Normalize platform values and handle missing inputs.
+4. Derive lagged delays, inter-station distance, and timetable interval features.
+5. Encode train identifiers and train types; one-hot encode station codes.
+6. Align inference columns to the saved model's `feature_names_in_`.
+
+[`src/ml/preprocessing.json`](src/ml/preprocessing.json) stores **475 timetable-interval categories** and training station-sequence mappings. These mappings must be regenerated alongside the model when retraining.
+
+### Feature groups
+
+| Group | Inputs | Purpose |
+| --- | --- | --- |
+| Train and route | `train_no`, `train_type`, `seq`, `halts_here`, `platform`, `distance_km` | Describe the service and its position along the route |
+| Recent delay history | `previous_delay`, `previous_departure_delay`, `previous_delay2`, `previous_delay3`, `last_three_delay_avg` | Capture how delay develops across observed stops |
+| Inter-station context | `previous_distance_diff`, `station_time_difference` | Represent distance and scheduled travel intervals |
+| Calendar and time | `is_weekend`, `month`, `sch_arrival_hour` | Represent temporal context |
+| Station identity | 131 `station_code_*` indicators | Represent station-specific patterns |
+
+**Leading feature importances in the live-model artifact:**
+
+| Feature | Impurity-based importance |
+| --- | ---: |
+| Previous arrival delay | 72.07% |
+| Average of the last three arrival delays | 7.89% |
+| Distance from origin | 3.06% |
+| Distance from previous stop | 1.80% |
+| Encoded timetable interval | 1.64% |
+
+These values describe how the fitted forest uses features; they do not establish causal effects.
+
+## Evaluation results
+
+### Live-model notebook experiments
+
+The main notebook records an **80/20 random train/test split** with `random_state=42` and the following saved outputs:
+
+| Experiment | Test R² | MAE, minutes | RMSE, minutes |
+| --- | ---: | ---: | ---: |
+| **Random Forest — exported as `model2`** | **0.8339** | **6.26** | Not recorded here |
+| LightGBM experiment | 0.8528 | 6.30 | 25.86 |
+
+Source: [`notebooks/Train_Time_Delay_Prediction_(ML_Project)_(1) (3).ipynb`](notebooks/Train_Time_Delay_Prediction_%28ML_Project%29_%281%29%20%283%29.ipynb). The notebook exports `model2`, the Random Forest, rather than its LightGBM experiment.
+
+**How to interpret the results:** these are stored notebook results, not newly reproduced benchmarks or measured live-service accuracy. A random row split can share related journey patterns across training and test sets; evaluation on held-out journeys and later dates is needed to assess future-trip generalization.
+
+## Quick start
+
+### 1. Clone with model artifacts
+
+Install Python 3.12, Git, and Git LFS, then run:
+
+```powershell
+git lfs install
+git clone https://github.com/safvenn/RailCast.git
+cd RailCast
+git lfs pull
+```
+
+Use Git with LFS to retrieve the model binaries. A small text pointer in place of a model file means its LFS content has not been downloaded.
+
+### 2. Create the Python environment
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install python-dotenv
+```
+
+`python-dotenv` is imported by the live API but is not explicitly listed in the current `requirements.txt`. Use the requirements file for application setup; `pyproject.toml` currently contains only a partial dependency list.
+
+### 3. Configure live API access
+
+Create a project-root `.env` file with your provider credential:
+
+```dotenv
+API_KEY=replace_with_your_api_key
+```
+
+The application checks `src/.env`, then the project-root `.env`, then the `API_KEY` environment variable. Keep credentials local; `.env` files are ignored by Git.
+
+### 4. Check the model path
+
+> **Current portability requirement:** `src/main.py` loads the model from a hard-coded Windows path. If your checkout is in a different directory, change that `joblib.load(...)` argument before starting the API. `PROJECT_DIR` is already defined in that module, so the portable expression is:
+
+```python
+app.state.model = joblib.load(PROJECT_DIR / "src" / "ml" / "model.pkl")
+```
+
+### 5. Start the live predictor
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn src.main:app --reload --port 8000
+```
+
+- **Web interface:** http://127.0.0.1:8000/
+- **Interactive API docs:** http://127.0.0.1:8000/docs
+- **OpenAPI schema:** http://127.0.0.1:8000/openapi.json
+
+Fetch a supported train, select a station, and request a prediction. Live predictions require valid upstream API access and usable observed stops.
+
+## API reference
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/` | Serve the RailCast web interface |
+| `GET` | `/live?train_no=16346` | Fetch live status and timetable; prepare prediction inputs |
+| `POST` | `/predict?station_code=ALLP` | Predict using the latest report stored by the server |
+| `GET` | `/docs` | Explore the API interactively |
+
+The live endpoint accepts `12625`, `16306`, `16325`, and `16346`. A train being accepted does not guarantee that every station has compatible model inputs or current observations.
+
+```powershell
+# Fetch live context first.
+Invoke-RestMethod "http://127.0.0.1:8000/live?train_no=16346"
+
+# Then predict for a station in that report.
+Invoke-RestMethod -Method Post "http://127.0.0.1:8000/predict?station_code=ALLP"
+```
+
+Prediction responses include `train_no`, `station_code`, `predicted_delay_arrival_min`, `predict_time`, and `prediction_note`. `predict_time` can be null if a usable scheduled arrival is unavailable.
+
+Common errors include `400` when no live report has been fetched, `404` when the station is missing from the latest report, and `422` when its inputs cannot be matched to training categories. Provider failures and missing credentials return explanatory HTTP errors.
+
+## Repository structure
+
+```text
+RailCast/
+├── src/
+│   ├── main.py                 # FastAPI application and model loading
+│   ├── routes/                 # Live data and prediction route modules
+│   ├── services/               # Feature engineering and inference
+│   ├── schemas/                # Pydantic schema definitions
+│   ├── depends/                # Shared report state and dependencies
+│   └── ml/                     # Live model and preprocessing mappings
+├── frontend/                   # HTML, CSS, JavaScript, and visual assets
+├── models/                     # Additional model artifacts and metadata
+├── notebooks/                  # Training experiments and CSV datasets
+├── presentation/               # Slides and supporting project documentation
+├── tests/                      # Prediction behavior tests
+├── model.pkl                   # Additional experiment artifact; not the live API model
+├── requirements.txt            # Application dependencies
+├── .gitattributes              # Git LFS rules for model formats
+└── .gitignore                  # Local environments, secrets, and cache exclusions
+```
+
+## Validation and reproducibility
+
+Run the existing test suite from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Check model storage integrity:
+
+```powershell
+git lfs ls-files
+git lfs fsck
+```
+
+For retraining, inspect the notebook paths and experiment dependencies first. LightGBM experiments require an additional `lightgbm` installation. Export the model together with matching category mappings, feature order, evaluation split details, and package versions; the API depends on that alignment.
+
+## Current limitations
+
+- **Live-source validation:** notebook scores do not establish accuracy on the current live API feed.
+- **Observed history:** only passed/current stops contribute observed delays. Missing history defaults to zero; future stops do not receive artificially repeated delays.
+- **Platform assumption:** live prediction uses platform `1` because the current feed does not provide that input.
+- **Coverage:** inference is restricted by trained routes, station mappings, and known timetable-interval categories.
+- **Shared server state:** reports are stored in a process-wide list, and prediction uses the latest report. Concurrent users or multiple workers need session-aware storage before production use.
+- **Deployment configuration:** the model path is machine-specific, CORS is permissive, and application-level authentication is not implemented.
+- **Prediction uncertainty:** outputs are point estimates; calibrated confidence or prediction intervals are not provided.
+
+## Development roadmap
+
+- [ ] Make model loading portable and consolidate dependency declarations.
+- [ ] Package preprocessing and estimator artifacts as one versioned inference pipeline.
+- [ ] Evaluate with journey-grouped and chronological holdouts.
+- [ ] Add session-scoped report storage and production configuration.
+- [ ] Monitor live prediction error and feature drift.
+- [ ] Add calibrated prediction intervals and broader route coverage.
+
+---
+
+<div align="center">
+
+**Built by Safvan Sidheeq**
+
+[GitHub](https://github.com/safvenn) · [Report an issue](https://github.com/safvenn/RailCast/issues)
+
+*Historical patterns. Live context. More informed arrival estimates.*
+
+</div>
