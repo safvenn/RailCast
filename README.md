@@ -11,7 +11,7 @@ Predict train arrival delays from historical running patterns, live observations
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.6.1-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
 ![Git LFS](https://img.shields.io/badge/Model_storage-Git_LFS-181717?style=flat-square&logo=git&logoColor=white)
 
-[Overview](#overview) · [ML model](#ml-model) · [Results](#evaluation-results) · [Quick start](#quick-start) · [API](#api-reference)
+[Overview](#overview) · [Sequential prediction](#sequential-prediction) · [ML model](#ml-model) · [Results](#evaluation-results) · [Quick start](#quick-start) · [API](#api-reference)
 
 </div>
 
@@ -31,11 +31,49 @@ The prediction task is **supervised regression**: estimate `delay_arrival_min`, 
 ### Highlights
 
 - **Live context:** combines timetable information with observed station delays.
-- **History-aware features:** uses previous arrival/departure delays and a rolling delay average.
+- **Sequential prediction context:** uses station-ordered arrival/departure delays and a rolling delay average to capture how a journey evolves.
 - **Station-level estimates:** predicts delay for a selected station on a supported route.
 - **India-local time handling:** processes timestamps in `Asia/Kolkata`, including journey day offsets.
 - **Inspectable ML artifacts:** includes notebooks, preprocessing mappings, saved models, and evaluation metadata.
 - **Versioned model storage:** large model binaries are managed through Git LFS.
+
+## Sequential prediction
+
+**A train's recent journey provides context for its next arrival.** RailCast's key ML approach is to preserve station order and turn recent delay observations into features for station-level prediction. This lets the model learn how earlier delays relate to delay at a later stop.
+
+### How the sequence becomes a prediction
+
+1. **Order the route:** sort station records by stop sequence before calculating lagged inputs.
+2. **Read observed delays:** use available observations from passed and current stations.
+3. **Build recent history:** capture the previous station's arrival and departure delays, arrival delays two and three stops back, and the average of available arrival delays across the preceding three stops.
+4. **Add station context:** combine that history with distance, timetable interval, station identity, and calendar features.
+5. **Estimate the selected arrival:** align the inputs to the model's 147-feature schema, predict delay in minutes, and add it to the scheduled arrival time when available.
+
+```mermaid
+flowchart LR
+    A[Earlier stop: observed delay] --> B[Previous stop: observed delay]
+    B --> C[Current stop: observed delay]
+    A --> H[Ordered lag and rolling features]
+    B --> H
+    C --> H
+    H --> M[Random Forest + target station context]
+    M --> P[Selected station arrival estimate]
+```
+
+### Example: the next station after three observations
+
+Suppose three consecutive stations report arrival delays of **20, 24, and 27 minutes**. For the immediately following station, the arrival-history inputs are:
+
+| Feature | Value |
+| --- | ---: |
+| `previous_delay` | 27 minutes |
+| `previous_delay2` | 24 minutes |
+| `previous_delay3` | 20 minutes |
+| `last_three_delay_avg` | 23.67 minutes |
+
+The model combines these values with the next station's other features to estimate its delay. The example illustrates feature construction; it is not a measured model prediction.
+
+**Implementation scope:** sequential context is represented through engineered features in a Random Forest, rather than a recurrent neural network. The current API makes one prediction for the selected station; it does not recursively feed predicted delays into later stations. Unobserved future stops are not filled with earlier predictions, and missing numeric history is filled with zero after feature calculation. Refreshing live data rebuilds the inputs from the latest observations.
 
 ## Architecture
 
@@ -154,7 +192,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install python-dotenv
 ```
 
-`python-dotenv` is imported by the live API but is not explicitly listed in the current `requirements.txt`. Use the requirements file for application setup; `pyproject.toml` currently contains only a partial dependency list.
+[`requirements.txt`](requirements.txt) is tracked in this repository and contains the application dependency list. `python-dotenv` is imported by the live API but is not explicitly listed in that file, so install it with the additional command above. Use the requirements file for application setup; `pyproject.toml` currently contains only a partial dependency list.
 
 ### 3. Configure live API access
 
