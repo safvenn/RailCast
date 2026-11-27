@@ -231,42 +231,6 @@ RailCast/
 └── .gitignore                  # Local environments, secrets, and cache exclusions
 ```
 
-## Validation and reproducibility
-
-Run the existing test suite from the repository root:
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
-Check model storage integrity:
-
-```powershell
-git lfs ls-files
-git lfs fsck
-```
-
-For retraining, inspect the notebook paths and experiment dependencies first. LightGBM experiments require an additional `lightgbm` installation. Export the model together with matching category mappings, feature order, evaluation split details, and package versions; the API depends on that alignment.
-
-## Current limitations
-
-- **Live-source validation:** notebook scores do not establish accuracy on the current live API feed.
-- **Observed history:** only passed/current stops contribute observed delays. Missing history defaults to zero; future stops do not receive artificially repeated delays.
-- **Platform assumption:** live prediction uses platform `1` because the current feed does not provide that input.
-- **Coverage:** inference is restricted by trained routes, station mappings, and known timetable-interval categories.
-- **Shared server state:** reports are stored in a process-wide list, and prediction uses the latest report. Concurrent users or multiple workers need session-aware storage before production use.
-- **Deployment configuration:** the model path is machine-specific, CORS is permissive, and application-level authentication is not implemented.
-- **Prediction uncertainty:** outputs are point estimates; calibrated confidence or prediction intervals are not provided.
-
-## Development roadmap
-
-- [ ] Make model loading portable and consolidate dependency declarations.
-- [ ] Package preprocessing and estimator artifacts as one versioned inference pipeline.
-- [ ] Evaluate with journey-grouped and chronological holdouts.
-- [ ] Add session-scoped report storage and production configuration.
-- [ ] Monitor live prediction error and feature drift.
-- [ ] Add calibrated prediction intervals and broader route coverage.
-
 ---
 
 <div align="center">
