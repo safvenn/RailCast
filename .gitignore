@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+env/
+.venv*/
+.venv-blocked/
+.venv312/
+
+# Secrets
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Frontend
+node_modules/
+dist/
+build/
+
+# Logs
+*.log
+
+# Python build, test, and tool caches
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Local credentials and service configuration
+.aws/
+.ssh/
+.codex/
+.agents/
+credentials.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local deployment state and generated files
+.vercel/
+.next/
+coverage/
+*.tsbuildinfo
+*.tmp
+*.bak
+~$*
+.DS_Store
+Thumbs.db
+/.railcast-git-backup-*/

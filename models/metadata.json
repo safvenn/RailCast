@@ -1,0 +1,3043 @@
+{
+  "feature_names": [
+    "train_no",
+    "seq",
+    "halts_here",
+    "platform",
+    "distance_km",
+    "previous_delay",
+    "previous_distance_diff",
+    "is_holiday",
+    "sch_arrival_hour",
+    "train_type_SUF",
+    "station_code_AGC",
+    "station_code_ALLP",
+    "station_code_AMPA",
+    "station_code_AWY",
+    "station_code_BAB",
+    "station_code_BAD",
+    "station_code_BAU",
+    "station_code_BDJ",
+    "station_code_BHA",
+    "station_code_BINA",
+    "station_code_BPL",
+    "station_code_BPQ",
+    "station_code_BSL",
+    "station_code_BTJL",
+    "station_code_BVH",
+    "station_code_BYNR",
+    "station_code_BZA",
+    "station_code_CAN",
+    "station_code_CAPE",
+    "station_code_CBE",
+    "station_code_CD",
+    "station_code_CGY",
+    "station_code_CHI",
+    "station_code_CHJ",
+    "station_code_CHV",
+    "station_code_CKI",
+    "station_code_CLT",
+    "station_code_CNGR",
+    "station_code_CNO",
+    "station_code_CRY",
+    "station_code_CTO",
+    "station_code_DINR",
+    "station_code_ED",
+    "station_code_ERL",
+    "station_code_ERN",
+    "station_code_ERS",
+    "station_code_ET",
+    "station_code_ETM",
+    "station_code_FDB",
+    "station_code_FDN",
+    "station_code_FK",
+    "station_code_GDR",
+    "station_code_GWL",
+    "station_code_HAD",
+    "station_code_IGP",
+    "station_code_IJK",
+    "station_code_JHS",
+    "station_code_JJ",
+    "station_code_JTJ",
+    "station_code_KAWR",
+    "station_code_KDV",
+    "station_code_KGQ",
+    "station_code_KHED",
+    "station_code_KKW",
+    "station_code_KNW",
+    "station_code_KPD",
+    "station_code_KPQ",
+    "station_code_KPY",
+    "station_code_KRMI",
+    "station_code_KSRA",
+    "station_code_KSWR",
+    "station_code_KT",
+    "station_code_KTU",
+    "station_code_KTYM",
+    "station_code_KUDA",
+    "station_code_KUDL",
+    "station_code_KYJ",
+    "station_code_KYN",
+    "station_code_KZE",
+    "station_code_KZK",
+    "station_code_KZT",
+    "station_code_LTT",
+    "station_code_MAHE",
+    "station_code_MAJN",
+    "station_code_MAO",
+    "station_code_MAQ",
+    "station_code_MAS",
+    "station_code_MJRI",
+    "station_code_MJS",
+    "station_code_MMR",
+    "station_code_MQU",
+    "station_code_MRA",
+    "station_code_MRDW",
+    "station_code_MTJ",
+    "station_code_MVLK",
+    "station_code_MYY",
+    "station_code_NCJ",
+    "station_code_NGP",
+    "station_code_NJT",
+    "station_code_NK",
+    "station_code_NLE",
+    "station_code_NLR",
+    "station_code_NUB",
+    "station_code_NYY",
+    "station_code_NZM",
+    "station_code_OKAC",
+    "station_code_OTP",
+    "station_code_PASA",
+    "station_code_PAY",
+    "station_code_PAZ",
+    "station_code_PGI",
+    "station_code_PGT",
+    "station_code_PNVL",
+    "station_code_PTB",
+    "station_code_PUK",
+    "station_code_PVRD",
+    "station_code_PVU",
+    "station_code_PWL",
+    "station_code_QLD",
+    "station_code_QLN",
+    "station_code_RAJP",
+    "station_code_RDE",
+    "station_code_RDM",
+    "station_code_RN",
+    "station_code_ROHA",
+    "station_code_RU",
+    "station_code_SA",
+    "station_code_SEGM",
+    "station_code_SGR",
+    "station_code_SKZR",
+    "station_code_SL",
+    "station_code_SMTL",
+    "station_code_SRR",
+    "station_code_SRTL",
+    "station_code_STKT",
+    "station_code_TA",
+    "station_code_TCR",
+    "station_code_THVM",
+    "station_code_TIR",
+    "station_code_TLY",
+    "station_code_TNA",
+    "station_code_TPTY",
+    "station_code_TRTR",
+    "station_code_TRVL",
+    "station_code_TUP",
+    "station_code_TVC",
+    "station_code_TVP",
+    "station_code_UD",
+    "station_code_VAK",
+    "station_code_VARD",
+    "station_code_VGLB",
+    "station_code_VGLJ",
+    "station_code_VLI",
+    "station_code_VRLR",
+    "station_code_VVH",
+    "station_code_WKI",
+    "station_code_WL",
+    "station_code_XX-NCJB",
+    "station_code_XX-TNAB",
+    "weekend_Mon",
+    "weekend_Sat",
+    "weekend_Sun",
+    "weekend_Thu",
+    "weekend_Tue",
+    "weekend_Wed",
+    "Time_morning",
+    "Time_night",
+    "Time_noon"
+  ],
+  "routes": {
+    "12617": {
+      "train_name": "MANGLADWEEP EXP",
+      "train_type": "SUF",
+      "stations": [
+        {
+          "station_code": "ERS",
+          "seq": 0,
+          "distance_km": 0.26,
+          "delay_mean": 13.1,
+          "delay_median": 4.0,
+          "stop_count": 327,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "AWY",
+          "seq": 5,
+          "distance_km": 19.21,
+          "delay_mean": 11.6,
+          "delay_median": 7.0,
+          "stop_count": 1445,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "TCR",
+          "seq": 16,
+          "distance_km": 73.85,
+          "delay_mean": 17.3,
+          "delay_median": 12.0,
+          "stop_count": 1342,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "SRR",
+          "seq": 23,
+          "distance_km": 106.94,
+          "delay_mean": 16.9,
+          "delay_median": 12.0,
+          "stop_count": 1270,
+          "halts_here": 1.0,
+          "platform": 7
+        },
+        {
+          "station_code": "PTB",
+          "seq": 25,
+          "distance_km": 118.35,
+          "delay_mean": 21.4,
+          "delay_median": 17.0,
+          "stop_count": 1546,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KTU",
+          "seq": 29,
+          "distance_km": 136.8,
+          "delay_mean": 20.6,
+          "delay_median": 16.0,
+          "stop_count": 1508,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "TIR",
+          "seq": 31,
+          "distance_km": 151.86,
+          "delay_mean": 17.6,
+          "delay_median": 12.0,
+          "stop_count": 1464,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "PGI",
+          "seq": 33,
+          "distance_km": 167.93,
+          "delay_mean": 18.3,
+          "delay_median": 13.0,
+          "stop_count": 1462,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "FK",
+          "seq": 36,
+          "distance_km": 182.99,
+          "delay_mean": 18.0,
+          "delay_median": 11.0,
+          "stop_count": 1158,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "CLT",
+          "seq": 38,
+          "distance_km": 192.94,
+          "delay_mean": 19.2,
+          "delay_median": 13.0,
+          "stop_count": 1530,
+          "halts_here": 1.0,
+          "platform": 4
+        },
+        {
+          "station_code": "QLD",
+          "seq": 43,
+          "distance_km": 217.4,
+          "delay_mean": 25.3,
+          "delay_median": 20.0,
+          "stop_count": 1637,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "BDJ",
+          "seq": 48,
+          "distance_km": 239.3,
+          "delay_mean": 26.5,
+          "delay_median": 21.0,
+          "stop_count": 1627,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "TLY",
+          "seq": 53,
+          "distance_km": 261.33,
+          "delay_mean": 29.9,
+          "delay_median": 25.0,
+          "stop_count": 1647,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "CAN",
+          "seq": 57,
+          "distance_km": 282.05,
+          "delay_mean": 26.8,
+          "delay_median": 21.0,
+          "stop_count": 1581,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "PAZ",
+          "seq": 62,
+          "distance_km": 304.17,
+          "delay_mean": 26.8,
+          "delay_median": 21.0,
+          "stop_count": 1551,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "PAY",
+          "seq": 64,
+          "distance_km": 315.73,
+          "delay_mean": 26.6,
+          "delay_median": 21.0,
+          "stop_count": 1485,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "NLE",
+          "seq": 68,
+          "distance_km": 335.74,
+          "delay_mean": 26.9,
+          "delay_median": 21.0,
+          "stop_count": 1547,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KZE",
+          "seq": 69,
+          "distance_km": 345.1,
+          "delay_mean": 29.7,
+          "delay_median": 24.0,
+          "stop_count": 1537,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "KGQ",
+          "seq": 73,
+          "distance_km": 368.14,
+          "delay_mean": 30.4,
+          "delay_median": 25.0,
+          "stop_count": 1619,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "MAJN",
+          "seq": 81,
+          "distance_km": 415.34,
+          "delay_mean": 20.7,
+          "delay_median": 10.0,
+          "stop_count": 629,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "UD",
+          "seq": 93,
+          "distance_km": 477.76,
+          "delay_mean": 26.3,
+          "delay_median": 18.0,
+          "stop_count": 1165,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KUDA",
+          "seq": 95,
+          "distance_km": 509.71,
+          "delay_mean": 28.5,
+          "delay_median": 19.5,
+          "stop_count": 1342,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "BTJL",
+          "seq": 100,
+          "distance_km": 558.42,
+          "delay_mean": 30.8,
+          "delay_median": 23.0,
+          "stop_count": 1369,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KT",
+          "seq": 105,
+          "distance_km": 613.22,
+          "delay_mean": 38.4,
+          "delay_median": 32.0,
+          "stop_count": 1546,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KAWR",
+          "seq": 110,
+          "distance_km": 668.44,
+          "delay_mean": 42.4,
+          "delay_median": 35.0,
+          "stop_count": 1567,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "MAO",
+          "seq": 115,
+          "distance_km": 728.45,
+          "delay_mean": 38.0,
+          "delay_median": 31.0,
+          "stop_count": 1405,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "THVM",
+          "seq": 120,
+          "distance_km": 774.65,
+          "delay_mean": 52.8,
+          "delay_median": 45.0,
+          "stop_count": 1599,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KKW",
+          "seq": 127,
+          "distance_km": 853.38,
+          "delay_mean": 74.0,
+          "delay_median": 69.0,
+          "stop_count": 1638,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "RN",
+          "seq": 138,
+          "distance_km": 964.64,
+          "delay_mean": 54.4,
+          "delay_median": 42.0,
+          "stop_count": 1522,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "CHI",
+          "seq": 146,
+          "distance_km": 1039.98,
+          "delay_mean": 60.4,
+          "delay_median": 52.0,
+          "stop_count": 1646,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KHED",
+          "seq": 148,
+          "distance_km": 1069.73,
+          "delay_mean": 59.6,
+          "delay_median": 52.0,
+          "stop_count": 1037,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "PNVL",
+          "seq": 169,
+          "distance_km": 1242.74,
+          "delay_mean": 36.9,
+          "delay_median": 26.0,
+          "stop_count": 1417,
+          "halts_here": 1.0,
+          "platform": 5
+        },
+        {
+          "station_code": "KYN",
+          "seq": 182,
+          "distance_km": 1277.02,
+          "delay_mean": 46.5,
+          "delay_median": 34.0,
+          "stop_count": 1665,
+          "halts_here": 1.0,
+          "platform": 4
+        },
+        {
+          "station_code": "KDV",
+          "seq": 187,
+          "distance_km": 1296.07,
+          "delay_mean": 58.0,
+          "delay_median": 58.0,
+          "stop_count": 1,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KSRA",
+          "seq": 192,
+          "distance_km": 1344.93,
+          "delay_mean": 56.3,
+          "delay_median": 69.0,
+          "stop_count": 3,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "IGP",
+          "seq": 198,
+          "distance_km": 1358.67,
+          "delay_mean": 27.5,
+          "delay_median": 14.0,
+          "stop_count": 175,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "NK",
+          "seq": 205,
+          "distance_km": 1409.33,
+          "delay_mean": 37.4,
+          "delay_median": 22.0,
+          "stop_count": 1421,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "MMR",
+          "seq": 214,
+          "distance_km": 1482.35,
+          "delay_mean": 39.2,
+          "delay_median": 24.0,
+          "stop_count": 1453,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "BSL",
+          "seq": 237,
+          "distance_km": 1666.37,
+          "delay_mean": 47.0,
+          "delay_median": 31.0,
+          "stop_count": 1459,
+          "halts_here": 1.0,
+          "platform": 5
+        },
+        {
+          "station_code": "BAU",
+          "seq": 245,
+          "distance_km": 1720.99,
+          "delay_mean": 52.4,
+          "delay_median": 33.0,
+          "stop_count": 1604,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "KNW",
+          "seq": 257,
+          "distance_km": 1789.97,
+          "delay_mean": 64.0,
+          "delay_median": 43.0,
+          "stop_count": 638,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "ET",
+          "seq": 281,
+          "distance_km": 1973.3,
+          "delay_mean": 41.3,
+          "delay_median": 16.0,
+          "stop_count": 1042,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "BPL",
+          "seq": 295,
+          "distance_km": 2065.12,
+          "delay_mean": 44.1,
+          "delay_median": 17.0,
+          "stop_count": 896,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "BINA",
+          "seq": 315,
+          "distance_km": 2203.8,
+          "delay_mean": 50.9,
+          "delay_median": 17.0,
+          "stop_count": 749,
+          "halts_here": 1.0,
+          "platform": 4
+        },
+        {
+          "station_code": "JHS",
+          "seq": 332,
+          "distance_km": 2357.18,
+          "delay_mean": 44.4,
+          "delay_median": 25.0,
+          "stop_count": 77,
+          "halts_here": 1.0,
+          "platform": 4
+        },
+        {
+          "station_code": "VGLB",
+          "seq": 333,
+          "distance_km": 2357.12,
+          "delay_mean": 50.1,
+          "delay_median": 20.0,
+          "stop_count": 295,
+          "halts_here": 1.0,
+          "platform": 5
+        },
+        {
+          "station_code": "VGLJ",
+          "seq": 336,
+          "distance_km": 2357.04,
+          "delay_mean": 42.5,
+          "delay_median": 19.0,
+          "stop_count": 1105,
+          "halts_here": 1.0,
+          "platform": 5
+        },
+        {
+          "station_code": "SMTL",
+          "seq": 340,
+          "distance_km": 2417.79,
+          "delay_mean": 33.0,
+          "delay_median": 33.0,
+          "stop_count": 1,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "GWL",
+          "seq": 347,
+          "distance_km": 2454.53,
+          "delay_mean": 55.9,
+          "delay_median": 33.0,
+          "stop_count": 1674,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "MRA",
+          "seq": 353,
+          "distance_km": 2493.18,
+          "delay_mean": 62.4,
+          "delay_median": 36.0,
+          "stop_count": 1679,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "JJ",
+          "seq": 359,
+          "distance_km": 2546.98,
+          "delay_mean": 1591.0,
+          "delay_median": 1591.0,
+          "stop_count": 1,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "AGC",
+          "seq": 361,
+          "distance_km": 2572.7,
+          "delay_mean": 60.2,
+          "delay_median": 22.0,
+          "stop_count": 1192,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "BAD",
+          "seq": 368,
+          "distance_km": 2616.41,
+          "delay_mean": 1461.0,
+          "delay_median": 1461.0,
+          "stop_count": 1,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "MTJ",
+          "seq": 370,
+          "distance_km": 2626.46,
+          "delay_mean": 62.6,
+          "delay_median": 29.0,
+          "stop_count": 1569,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "RDE",
+          "seq": 378,
+          "distance_km": 2700.91,
+          "delay_mean": 360.0,
+          "delay_median": 360.0,
+          "stop_count": 1,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "BVH",
+          "seq": 382,
+          "distance_km": 2731.74,
+          "delay_mean": 1486.5,
+          "delay_median": 1486.5,
+          "stop_count": 2,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "FDB",
+          "seq": 384,
+          "distance_km": 2739.5,
+          "delay_mean": 73.8,
+          "delay_median": 26.0,
+          "stop_count": 861,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "OKAC",
+          "seq": 387,
+          "distance_km": 2758.49,
+          "delay_mean": 82.4,
+          "delay_median": 26.0,
+          "stop_count": 85,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "NZM",
+          "seq": 390,
+          "distance_km": 2760.37,
+          "delay_mean": 129.9,
+          "delay_median": 24.0,
+          "stop_count": 361,
+          "halts_here": 1.0,
+          "platform": 7
+        }
+      ]
+    },
+    "12625": {
+      "train_name": "KERALA SF EXP",
+      "train_type": "SUF",
+      "stations": [
+        {
+          "station_code": "TVC",
+          "seq": 0,
+          "distance_km": 0.08,
+          "delay_mean": 12.7,
+          "delay_median": 4.0,
+          "stop_count": 197,
+          "halts_here": 1.0,
+          "platform": 4
+        },
+        {
+          "station_code": "VAK",
+          "seq": 11,
+          "distance_km": 40.59,
+          "delay_mean": 11.2,
+          "delay_median": 6.0,
+          "stop_count": 1067,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "QLN",
+          "seq": 17,
+          "distance_km": 64.33,
+          "delay_mean": 11.6,
+          "delay_median": 7.0,
+          "stop_count": 1056,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "KYJ",
+          "seq": 23,
+          "distance_km": 105.16,
+          "delay_mean": 14.5,
+          "delay_median": 10.0,
+          "stop_count": 1494,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "MVLK",
+          "seq": 24,
+          "distance_km": 113.02,
+          "delay_mean": 15.7,
+          "delay_median": 12.0,
+          "stop_count": 1544,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "CNGR",
+          "seq": 26,
+          "distance_km": 125.29,
+          "delay_mean": 16.8,
+          "delay_median": 13.0,
+          "stop_count": 1566,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "TRVL",
+          "seq": 27,
+          "distance_km": 134.5,
+          "delay_mean": 19.4,
+          "delay_median": 15.0,
+          "stop_count": 1587,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "CGY",
+          "seq": 28,
+          "distance_km": 142.37,
+          "delay_mean": 19.6,
+          "delay_median": 16.0,
+          "stop_count": 1581,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "KTYM",
+          "seq": 30,
+          "distance_km": 160.33,
+          "delay_mean": 19.1,
+          "delay_median": 15.0,
+          "stop_count": 1562,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "VARD",
+          "seq": 35,
+          "distance_km": 185.11,
+          "delay_mean": 23.8,
+          "delay_median": 20.0,
+          "stop_count": 1565,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "ERN",
+          "seq": 43,
+          "distance_km": 220.14,
+          "delay_mean": 22.0,
+          "delay_median": 17.0,
+          "stop_count": 1505,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "AWY",
+          "seq": 46,
+          "distance_km": 237.15,
+          "delay_mean": 25.5,
+          "delay_median": 21.0,
+          "stop_count": 1552,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "TCR",
+          "seq": 57,
+          "distance_km": 291.83,
+          "delay_mean": 28.6,
+          "delay_median": 22.5,
+          "stop_count": 1532,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "OTP",
+          "seq": 67,
+          "distance_km": 335.79,
+          "delay_mean": 22.2,
+          "delay_median": 15.0,
+          "stop_count": 1439,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "PGT",
+          "seq": 72,
+          "distance_km": 367.08,
+          "delay_mean": 23.5,
+          "delay_median": 16.0,
+          "stop_count": 1440,
+          "halts_here": 1.0,
+          "platform": 4
+        },
+        {
+          "station_code": "CBE",
+          "seq": 80,
+          "distance_km": 422.77,
+          "delay_mean": 22.2,
+          "delay_median": 12.0,
+          "stop_count": 1106,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "TUP",
+          "seq": 88,
+          "distance_km": 473.25,
+          "delay_mean": 28.4,
+          "delay_median": 17.0,
+          "stop_count": 1374,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "ED",
+          "seq": 96,
+          "distance_km": 523.48,
+          "delay_mean": 26.6,
+          "delay_median": 18.0,
+          "stop_count": 1313,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "SA",
+          "seq": 105,
+          "distance_km": 583.21,
+          "delay_mean": 26.3,
+          "delay_median": 18.0,
+          "stop_count": 1269,
+          "halts_here": 1.0,
+          "platform": 5
+        },
+        {
+          "station_code": "JTJ",
+          "seq": 125,
+          "distance_km": 703.76,
+          "delay_mean": 23.6,
+          "delay_median": 8.0,
+          "stop_count": 636,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "KPD",
+          "seq": 138,
+          "distance_km": 788.19,
+          "delay_mean": 19.3,
+          "delay_median": 7.0,
+          "stop_count": 838,
+          "halts_here": 1.0,
+          "platform": 4
+        },
+        {
+          "station_code": "CTO",
+          "seq": 143,
+          "distance_km": 821.1,
+          "delay_mean": 21.1,
+          "delay_median": 14.0,
+          "stop_count": 1491,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "TPTY",
+          "seq": 152,
+          "distance_km": 892.85,
+          "delay_mean": 24.0,
+          "delay_median": 15.0,
+          "stop_count": 1156,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "RU",
+          "seq": 154,
+          "distance_km": 902.65,
+          "delay_mean": 27.2,
+          "delay_median": 20.0,
+          "stop_count": 1467,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "GDR",
+          "seq": 166,
+          "distance_km": 986.1,
+          "delay_mean": 24.3,
+          "delay_median": 16.0,
+          "stop_count": 1290,
+          "halts_here": 1.0,
+          "platform": 4
+        },
+        {
+          "station_code": "NLR",
+          "seq": 172,
+          "distance_km": 1024.46,
+          "delay_mean": 28.1,
+          "delay_median": 21.0,
+          "stop_count": 1502,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "BZA",
+          "seq": 214,
+          "distance_km": 1279.68,
+          "delay_mean": 28.6,
+          "delay_median": 16.0,
+          "stop_count": 1043,
+          "halts_here": 1.0,
+          "platform": 9
+        },
+        {
+          "station_code": "WL",
+          "seq": 247,
+          "distance_km": 1486.37,
+          "delay_mean": 77.0,
+          "delay_median": 69.0,
+          "stop_count": 1573,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "RDM",
+          "seq": 264,
+          "distance_km": 1587.56,
+          "delay_mean": 61.7,
+          "delay_median": 53.0,
+          "stop_count": 1540,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "SKZR",
+          "seq": 275,
+          "distance_km": 1659.7,
+          "delay_mean": 18.4,
+          "delay_median": 10.0,
+          "stop_count": 96,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "BPQ",
+          "seq": 283,
+          "distance_km": 1729.59,
+          "delay_mean": 39.3,
+          "delay_median": 14.0,
+          "stop_count": 819,
+          "halts_here": 1.0,
+          "platform": 4
+        },
+        {
+          "station_code": "CD",
+          "seq": 286,
+          "distance_km": 1743.24,
+          "delay_mean": 37.8,
+          "delay_median": 13.0,
+          "stop_count": 1190,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "MJRI",
+          "seq": 292,
+          "distance_km": 1777.63,
+          "delay_mean": 1458.0,
+          "delay_median": 1458.0,
+          "stop_count": 1,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "SEGM",
+          "seq": 302,
+          "distance_km": 1861.92,
+          "delay_mean": 43.6,
+          "delay_median": 27.0,
+          "stop_count": 1540,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "NGP",
+          "seq": 316,
+          "distance_km": 1938.05,
+          "delay_mean": 55.6,
+          "delay_median": 36.0,
+          "stop_count": 1569,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KSWR",
+          "seq": 319,
+          "distance_km": 1963.57,
+          "delay_mean": 1494.0,
+          "delay_median": 1494.0,
+          "stop_count": 1,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "ET",
+          "seq": 356,
+          "distance_km": 2236.42,
+          "delay_mean": 42.2,
+          "delay_median": 17.0,
+          "stop_count": 1111,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "BPL",
+          "seq": 370,
+          "distance_km": 2328.24,
+          "delay_mean": 43.8,
+          "delay_median": 18.0,
+          "stop_count": 1300,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "BINA",
+          "seq": 390,
+          "distance_km": 2466.9,
+          "delay_mean": 50.1,
+          "delay_median": 15.0,
+          "stop_count": 1118,
+          "halts_here": 1.0,
+          "platform": 4
+        },
+        {
+          "station_code": "BAB",
+          "seq": 405,
+          "distance_km": 2595.46,
+          "delay_mean": 1635.0,
+          "delay_median": 1635.0,
+          "stop_count": 1,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "JHS",
+          "seq": 407,
+          "distance_km": 2620.28,
+          "delay_mean": 35.3,
+          "delay_median": 17.0,
+          "stop_count": 69,
+          "halts_here": 1.0,
+          "platform": 5
+        },
+        {
+          "station_code": "VGLB",
+          "seq": 407,
+          "distance_km": 2620.16,
+          "delay_mean": 58.5,
+          "delay_median": 24.0,
+          "stop_count": 333,
+          "halts_here": 1.0,
+          "platform": 4
+        },
+        {
+          "station_code": "VGLJ",
+          "seq": 411,
+          "distance_km": 2620.16,
+          "delay_mean": 51.4,
+          "delay_median": 18.0,
+          "stop_count": 1003,
+          "halts_here": 1.0,
+          "platform": 4
+        },
+        {
+          "station_code": "SMTL",
+          "seq": 419,
+          "distance_km": 2680.44,
+          "delay_mean": 8.0,
+          "delay_median": 8.0,
+          "stop_count": 1,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "GWL",
+          "seq": 422,
+          "distance_km": 2717.64,
+          "delay_mean": 63.8,
+          "delay_median": 29.0,
+          "stop_count": 1543,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "NUB",
+          "seq": 426,
+          "distance_km": 2744.23,
+          "delay_mean": 1492.0,
+          "delay_median": 1492.0,
+          "stop_count": 1,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "BHA",
+          "seq": 432,
+          "distance_km": 2825.5,
+          "delay_mean": 1542.0,
+          "delay_median": 1542.0,
+          "stop_count": 1,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "AGC",
+          "seq": 436,
+          "distance_km": 2835.8,
+          "delay_mean": 74.2,
+          "delay_median": 32.0,
+          "stop_count": 1411,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "MTJ",
+          "seq": 444,
+          "distance_km": 2889.56,
+          "delay_mean": 82.2,
+          "delay_median": 36.0,
+          "stop_count": 1615,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "CHJ",
+          "seq": 447,
+          "distance_km": 2921.81,
+          "delay_mean": 344.0,
+          "delay_median": 344.0,
+          "stop_count": 1,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "PWL",
+          "seq": 454,
+          "distance_km": 2973.43,
+          "delay_mean": 318.0,
+          "delay_median": 318.0,
+          "stop_count": 2,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "FDN",
+          "seq": 455,
+          "distance_km": 2999.35,
+          "delay_mean": 18.0,
+          "delay_median": 18.0,
+          "stop_count": 1,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "BVH",
+          "seq": 457,
+          "distance_km": 2994.74,
+          "delay_mean": 1503.0,
+          "delay_median": 1503.0,
+          "stop_count": 1,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "FDB",
+          "seq": 459,
+          "distance_km": 3002.62,
+          "delay_mean": 95.3,
+          "delay_median": 52.0,
+          "stop_count": 1221,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "OKAC",
+          "seq": 463,
+          "distance_km": 3021.97,
+          "delay_mean": 392.0,
+          "delay_median": 392.0,
+          "stop_count": 1,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "NZM",
+          "seq": 465,
+          "distance_km": 3023.48,
+          "delay_mean": 98.7,
+          "delay_median": 50.0,
+          "stop_count": 1351,
+          "halts_here": 1.0,
+          "platform": 1
+        }
+      ]
+    },
+    "16346": {
+      "train_name": "Lokmanya Tilak Terminus NETHRAVATHI EXP",
+      "train_type": "MEX",
+      "stations": [
+        {
+          "station_code": "TVC",
+          "seq": 0,
+          "distance_km": 0.09,
+          "delay_mean": 18.4,
+          "delay_median": 4.0,
+          "stop_count": 213,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "VAK",
+          "seq": 11,
+          "distance_km": 40.52,
+          "delay_mean": 15.8,
+          "delay_median": 11.0,
+          "stop_count": 824,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "QLN",
+          "seq": 17,
+          "distance_km": 64.29,
+          "delay_mean": 17.2,
+          "delay_median": 12.0,
+          "stop_count": 688,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "KPY",
+          "seq": 21,
+          "distance_km": 91.44,
+          "delay_mean": 19.5,
+          "delay_median": 14.0,
+          "stop_count": 901,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KYJ",
+          "seq": 23,
+          "distance_km": 105.12,
+          "delay_mean": 19.6,
+          "delay_median": 14.0,
+          "stop_count": 856,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "HAD",
+          "seq": 25,
+          "distance_km": 118.03,
+          "delay_mean": 21.0,
+          "delay_median": 15.0,
+          "stop_count": 865,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "AMPA",
+          "seq": 28,
+          "distance_km": 136.29,
+          "delay_mean": 21.5,
+          "delay_median": 16.0,
+          "stop_count": 864,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "ALLP",
+          "seq": 30,
+          "distance_km": 148.62,
+          "delay_mean": 24.6,
+          "delay_median": 18.0,
+          "stop_count": 740,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "SRTL",
+          "seq": 35,
+          "distance_km": 172.29,
+          "delay_mean": 30.3,
+          "delay_median": 23.0,
+          "stop_count": 775,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "ERS",
+          "seq": 42,
+          "distance_km": 205.64,
+          "delay_mean": 30.7,
+          "delay_median": 19.0,
+          "stop_count": 651,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "AWY",
+          "seq": 47,
+          "distance_km": 225.18,
+          "delay_mean": 28.2,
+          "delay_median": 23.0,
+          "stop_count": 846,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "DINR",
+          "seq": 52,
+          "distance_km": 247.5,
+          "delay_mean": 23.8,
+          "delay_median": 21.0,
+          "stop_count": 486,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "TCR",
+          "seq": 58,
+          "distance_km": 279.83,
+          "delay_mean": 33.4,
+          "delay_median": 27.0,
+          "stop_count": 806,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "SRR",
+          "seq": 65,
+          "distance_km": 312.9,
+          "delay_mean": 24.8,
+          "delay_median": 10.0,
+          "stop_count": 351,
+          "halts_here": 1.0,
+          "platform": 7
+        },
+        {
+          "station_code": "KTU",
+          "seq": 71,
+          "distance_km": 342.79,
+          "delay_mean": 26.4,
+          "delay_median": 19.0,
+          "stop_count": 851,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "TIR",
+          "seq": 73,
+          "distance_km": 357.83,
+          "delay_mean": 27.9,
+          "delay_median": 19.0,
+          "stop_count": 802,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "PGI",
+          "seq": 75,
+          "distance_km": 373.88,
+          "delay_mean": 29.1,
+          "delay_median": 22.0,
+          "stop_count": 814,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "CLT",
+          "seq": 80,
+          "distance_km": 398.9,
+          "delay_mean": 31.7,
+          "delay_median": 25.0,
+          "stop_count": 788,
+          "halts_here": 1.0,
+          "platform": 4
+        },
+        {
+          "station_code": "BDJ",
+          "seq": 90,
+          "distance_km": 445.2,
+          "delay_mean": 38.9,
+          "delay_median": 31.0,
+          "stop_count": 928,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "TLY",
+          "seq": 95,
+          "distance_km": 467.3,
+          "delay_mean": 41.7,
+          "delay_median": 33.0,
+          "stop_count": 936,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "CAN",
+          "seq": 99,
+          "distance_km": 488.0,
+          "delay_mean": 38.2,
+          "delay_median": 31.0,
+          "stop_count": 852,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KPQ",
+          "seq": 103,
+          "distance_km": 502.63,
+          "delay_mean": 40.8,
+          "delay_median": 34.0,
+          "stop_count": 886,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "PAY",
+          "seq": 106,
+          "distance_km": 521.68,
+          "delay_mean": 44.8,
+          "delay_median": 40.0,
+          "stop_count": 919,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "CHV",
+          "seq": 109,
+          "distance_km": 536.57,
+          "delay_mean": 43.1,
+          "delay_median": 37.0,
+          "stop_count": 867,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "NLE",
+          "seq": 110,
+          "distance_km": 541.68,
+          "delay_mean": 45.5,
+          "delay_median": 40.0,
+          "stop_count": 876,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KZE",
+          "seq": 111,
+          "distance_km": 551.05,
+          "delay_mean": 45.2,
+          "delay_median": 39.0,
+          "stop_count": 921,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "KGQ",
+          "seq": 115,
+          "distance_km": 574.12,
+          "delay_mean": 44.2,
+          "delay_median": 38.0,
+          "stop_count": 898,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "MAJN",
+          "seq": 123,
+          "distance_km": 621.32,
+          "delay_mean": 29.3,
+          "delay_median": 13.0,
+          "stop_count": 288,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "SL",
+          "seq": 130,
+          "distance_km": 642.0,
+          "delay_mean": 25.9,
+          "delay_median": 16.0,
+          "stop_count": 629,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "UD",
+          "seq": 135,
+          "distance_km": 683.78,
+          "delay_mean": 28.3,
+          "delay_median": 20.0,
+          "stop_count": 720,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KUDA",
+          "seq": 137,
+          "distance_km": 715.67,
+          "delay_mean": 32.1,
+          "delay_median": 24.0,
+          "stop_count": 771,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "BYNR",
+          "seq": 140,
+          "distance_km": 749.19,
+          "delay_mean": 30.8,
+          "delay_median": 22.0,
+          "stop_count": 833,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "BTJL",
+          "seq": 142,
+          "distance_km": 764.4,
+          "delay_mean": 33.0,
+          "delay_median": 24.0,
+          "stop_count": 808,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "MRDW",
+          "seq": 144,
+          "distance_km": 779.34,
+          "delay_mean": 35.7,
+          "delay_median": 29.0,
+          "stop_count": 902,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KT",
+          "seq": 147,
+          "distance_km": 819.17,
+          "delay_mean": 40.4,
+          "delay_median": 33.0,
+          "stop_count": 919,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KAWR",
+          "seq": 152,
+          "distance_km": 874.42,
+          "delay_mean": 47.5,
+          "delay_median": 39.0,
+          "stop_count": 907,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "CNO",
+          "seq": 155,
+          "distance_km": 901.52,
+          "delay_mean": 49.1,
+          "delay_median": 41.5,
+          "stop_count": 910,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "MAO",
+          "seq": 157,
+          "distance_km": 934.44,
+          "delay_mean": 49.4,
+          "delay_median": 39.0,
+          "stop_count": 889,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KRMI",
+          "seq": 161,
+          "distance_km": 963.36,
+          "delay_mean": 62.9,
+          "delay_median": 55.0,
+          "stop_count": 948,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "THVM",
+          "seq": 162,
+          "distance_km": 980.64,
+          "delay_mean": 69.4,
+          "delay_median": 62.0,
+          "stop_count": 947,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KUDL",
+          "seq": 167,
+          "distance_km": 1031.2,
+          "delay_mean": 55.6,
+          "delay_median": 42.0,
+          "stop_count": 840,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "RAJP",
+          "seq": 174,
+          "distance_km": 1107.22,
+          "delay_mean": 53.3,
+          "delay_median": 47.0,
+          "stop_count": 359,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "RN",
+          "seq": 180,
+          "distance_km": 1170.63,
+          "delay_mean": 63.4,
+          "delay_median": 51.0,
+          "stop_count": 908,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "SGR",
+          "seq": 183,
+          "distance_km": 1203.68,
+          "delay_mean": 64.0,
+          "delay_median": 52.0,
+          "stop_count": 891,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "CHI",
+          "seq": 188,
+          "distance_km": 1245.98,
+          "delay_mean": 60.3,
+          "delay_median": 47.0,
+          "stop_count": 788,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KHED",
+          "seq": 190,
+          "distance_km": 1275.73,
+          "delay_mean": 57.5,
+          "delay_median": 44.0,
+          "stop_count": 859,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "ROHA",
+          "seq": 201,
+          "distance_km": 1374.01,
+          "delay_mean": 42.9,
+          "delay_median": 21.0,
+          "stop_count": 771,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "PNVL",
+          "seq": 211,
+          "distance_km": 1448.74,
+          "delay_mean": 55.3,
+          "delay_median": 34.0,
+          "stop_count": 906,
+          "halts_here": 1.0,
+          "platform": 5
+        },
+        {
+          "station_code": "XX-TNAB",
+          "seq": 220,
+          "distance_km": 1478.84,
+          "delay_mean": 109.0,
+          "delay_median": 109.0,
+          "stop_count": 1,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "TNA",
+          "seq": 222,
+          "distance_km": 1481.61,
+          "delay_mean": 51.6,
+          "delay_median": 37.0,
+          "stop_count": 727,
+          "halts_here": 1.0,
+          "platform": 8
+        },
+        {
+          "station_code": "VVH",
+          "seq": 227,
+          "distance_km": 1496.95,
+          "delay_mean": 73.7,
+          "delay_median": 47.0,
+          "stop_count": 3,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "LTT",
+          "seq": 230,
+          "distance_km": 1498.14,
+          "delay_mean": 66.3,
+          "delay_median": 29.5,
+          "stop_count": 98,
+          "halts_here": 1.0,
+          "platform": 1
+        }
+      ]
+    },
+    "12623": {
+      "train_name": "MAS TVC SF MAIL",
+      "train_type": "SUF",
+      "stations": [
+        {
+          "station_code": "MAS",
+          "seq": 0,
+          "distance_km": 0.53,
+          "delay_mean": 7.4,
+          "delay_median": 4.0,
+          "stop_count": 468,
+          "halts_here": 1.0,
+          "platform": 9
+        },
+        {
+          "station_code": "KPD",
+          "seq": 43,
+          "distance_km": 129.25,
+          "delay_mean": 12.0,
+          "delay_median": 9.0,
+          "stop_count": 1388,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "SA",
+          "seq": 76,
+          "distance_km": 334.16,
+          "delay_mean": 16.7,
+          "delay_median": 10.0,
+          "stop_count": 1173,
+          "halts_here": 1.0,
+          "platform": 4
+        },
+        {
+          "station_code": "ED",
+          "seq": 85,
+          "distance_km": 393.86,
+          "delay_mean": 16.3,
+          "delay_median": 13.0,
+          "stop_count": 1453,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "CBE",
+          "seq": 101,
+          "distance_km": 494.65,
+          "delay_mean": 16.5,
+          "delay_median": 13.0,
+          "stop_count": 1261,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "PGT",
+          "seq": 109,
+          "distance_km": 550.35,
+          "delay_mean": 18.8,
+          "delay_median": 14.0,
+          "stop_count": 1356,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "TCR",
+          "seq": 124,
+          "distance_km": 625.81,
+          "delay_mean": 30.4,
+          "delay_median": 26.0,
+          "stop_count": 1630,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "AFK",
+          "seq": 133,
+          "distance_km": 671.15,
+          "delay_mean": 34.3,
+          "delay_median": 30.0,
+          "stop_count": 1724,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "AWY",
+          "seq": 135,
+          "distance_km": 680.41,
+          "delay_mean": 36.5,
+          "delay_median": 33.0,
+          "stop_count": 1725,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "ERN",
+          "seq": 138,
+          "distance_km": 697.21,
+          "delay_mean": 28.8,
+          "delay_median": 21.0,
+          "stop_count": 1591,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "TRTR",
+          "seq": 141,
+          "distance_km": 707.2,
+          "delay_mean": 29.5,
+          "delay_median": 22.0,
+          "stop_count": 1614,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "KTYM",
+          "seq": 151,
+          "distance_km": 757.18,
+          "delay_mean": 23.1,
+          "delay_median": 17.0,
+          "stop_count": 1485,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "CGY",
+          "seq": 153,
+          "distance_km": 775.02,
+          "delay_mean": 25.9,
+          "delay_median": 19.0,
+          "stop_count": 1554,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "TRVL",
+          "seq": 154,
+          "distance_km": 783.01,
+          "delay_mean": 25.2,
+          "delay_median": 19.0,
+          "stop_count": 1514,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "CNGR",
+          "seq": 155,
+          "distance_km": 792.37,
+          "delay_mean": 28.1,
+          "delay_median": 20.0,
+          "stop_count": 1523,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "MVLK",
+          "seq": 157,
+          "distance_km": 804.73,
+          "delay_mean": 25.7,
+          "delay_median": 19.0,
+          "stop_count": 1530,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "KYJ",
+          "seq": 158,
+          "distance_km": 812.5,
+          "delay_mean": 25.1,
+          "delay_median": 19.0,
+          "stop_count": 1529,
+          "halts_here": 1.0,
+          "platform": 4
+        },
+        {
+          "station_code": "QLN",
+          "seq": 164,
+          "distance_km": 853.15,
+          "delay_mean": 26.3,
+          "delay_median": 14.0,
+          "stop_count": 1000,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "VAK",
+          "seq": 170,
+          "distance_km": 876.9,
+          "delay_mean": 25.5,
+          "delay_median": 14.0,
+          "stop_count": 1270,
+          "halts_here": 1.0,
+          "platform": 1
+        }
+      ]
+    },
+    "16649": {
+      "train_name": "PARASURAM EXP",
+      "train_type": "MEX",
+      "stations": [
+        {
+          "station_code": "MAQ",
+          "seq": 0,
+          "distance_km": 0.18,
+          "delay_mean": 3.7,
+          "delay_median": 3.0,
+          "stop_count": 63,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "MJS",
+          "seq": 4,
+          "distance_km": 16.71,
+          "delay_mean": 4.8,
+          "delay_median": 3.0,
+          "stop_count": 123,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "KGQ",
+          "seq": 7,
+          "distance_km": 45.82,
+          "delay_mean": 9.5,
+          "delay_median": 9.0,
+          "stop_count": 210,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KZE",
+          "seq": 11,
+          "distance_km": 68.81,
+          "delay_mean": 10.8,
+          "delay_median": 10.0,
+          "stop_count": 223,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "NLE",
+          "seq": 12,
+          "distance_km": 78.23,
+          "delay_mean": 11.5,
+          "delay_median": 11.0,
+          "stop_count": 223,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "CHV",
+          "seq": 13,
+          "distance_km": 83.42,
+          "delay_mean": 11.6,
+          "delay_median": 11.0,
+          "stop_count": 212,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "PAY",
+          "seq": 16,
+          "distance_km": 98.09,
+          "delay_mean": 12.8,
+          "delay_median": 12.0,
+          "stop_count": 222,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "PAZ",
+          "seq": 18,
+          "distance_km": 109.63,
+          "delay_mean": 14.8,
+          "delay_median": 14.0,
+          "stop_count": 226,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "KPQ",
+          "seq": 19,
+          "distance_km": 117.2,
+          "delay_mean": 15.6,
+          "delay_median": 15.0,
+          "stop_count": 224,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "CAN",
+          "seq": 23,
+          "distance_km": 131.67,
+          "delay_mean": 16.9,
+          "delay_median": 16.0,
+          "stop_count": 223,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "TLY",
+          "seq": 27,
+          "distance_km": 152.33,
+          "delay_mean": 16.5,
+          "delay_median": 16.0,
+          "stop_count": 218,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "MAHE",
+          "seq": 29,
+          "distance_km": 161.67,
+          "delay_mean": 19.4,
+          "delay_median": 19.0,
+          "stop_count": 224,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "BDJ",
+          "seq": 32,
+          "distance_km": 174.51,
+          "delay_mean": 20.8,
+          "delay_median": 20.0,
+          "stop_count": 221,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "QLD",
+          "seq": 37,
+          "distance_km": 196.42,
+          "delay_mean": 20.2,
+          "delay_median": 19.0,
+          "stop_count": 219,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "CLT",
+          "seq": 42,
+          "distance_km": 220.62,
+          "delay_mean": 20.3,
+          "delay_median": 18.0,
+          "stop_count": 216,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "FK",
+          "seq": 44,
+          "distance_km": 230.84,
+          "delay_mean": 25.6,
+          "delay_median": 22.0,
+          "stop_count": 225,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "VLI",
+          "seq": 46,
+          "distance_km": 241.04,
+          "delay_mean": 33.2,
+          "delay_median": 33.0,
+          "stop_count": 226,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "PGI",
+          "seq": 47,
+          "distance_km": 245.86,
+          "delay_mean": 30.3,
+          "delay_median": 30.0,
+          "stop_count": 219,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "TA",
+          "seq": 48,
+          "distance_km": 254.01,
+          "delay_mean": 38.5,
+          "delay_median": 31.0,
+          "stop_count": 225,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "TIR",
+          "seq": 49,
+          "distance_km": 262.0,
+          "delay_mean": 32.8,
+          "delay_median": 31.0,
+          "stop_count": 225,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "KTU",
+          "seq": 51,
+          "distance_km": 277.11,
+          "delay_mean": 29.3,
+          "delay_median": 28.0,
+          "stop_count": 224,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "PTB",
+          "seq": 55,
+          "distance_km": 295.45,
+          "delay_mean": 32.7,
+          "delay_median": 32.0,
+          "stop_count": 225,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "SRR",
+          "seq": 57,
+          "distance_km": 306.87,
+          "delay_mean": 25.3,
+          "delay_median": 16.0,
+          "stop_count": 185,
+          "halts_here": 1.0,
+          "platform": 6
+        },
+        {
+          "station_code": "WKI",
+          "seq": 61,
+          "distance_km": 323.24,
+          "delay_mean": 35.8,
+          "delay_median": 38.0,
+          "stop_count": 220,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "TCR",
+          "seq": 64,
+          "distance_km": 340.01,
+          "delay_mean": 42.8,
+          "delay_median": 44.0,
+          "stop_count": 223,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "PUK",
+          "seq": 66,
+          "distance_km": 353.64,
+          "delay_mean": 41.7,
+          "delay_median": 42.0,
+          "stop_count": 221,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "IJK",
+          "seq": 68,
+          "distance_km": 363.86,
+          "delay_mean": 50.0,
+          "delay_median": 54.0,
+          "stop_count": 222,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "CKI",
+          "seq": 69,
+          "distance_km": 370.1,
+          "delay_mean": 50.7,
+          "delay_median": 54.5,
+          "stop_count": 222,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "DINR",
+          "seq": 70,
+          "distance_km": 372.62,
+          "delay_mean": 29.6,
+          "delay_median": 32.0,
+          "stop_count": 7,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "AFK",
+          "seq": 73,
+          "distance_km": 385.36,
+          "delay_mean": 49.2,
+          "delay_median": 52.0,
+          "stop_count": 221,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "AWY",
+          "seq": 75,
+          "distance_km": 394.67,
+          "delay_mean": 48.4,
+          "delay_median": 50.0,
+          "stop_count": 221,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "ERN",
+          "seq": 78,
+          "distance_km": 411.44,
+          "delay_mean": 25.1,
+          "delay_median": 24.0,
+          "stop_count": 200,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "TRTR",
+          "seq": 81,
+          "distance_km": 421.47,
+          "delay_mean": 26.4,
+          "delay_median": 15.0,
+          "stop_count": 171,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "PVRD",
+          "seq": 85,
+          "distance_km": 440.56,
+          "delay_mean": 16.3,
+          "delay_median": 14.0,
+          "stop_count": 165,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "VARD",
+          "seq": 86,
+          "distance_km": 446.69,
+          "delay_mean": 17.0,
+          "delay_median": 15.0,
+          "stop_count": 169,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "ETM",
+          "seq": 89,
+          "distance_km": 461.14,
+          "delay_mean": 17.7,
+          "delay_median": 14.0,
+          "stop_count": 175,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "KTYM",
+          "seq": 91,
+          "distance_km": 471.48,
+          "delay_mean": 26.0,
+          "delay_median": 14.0,
+          "stop_count": 175,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "CGY",
+          "seq": 93,
+          "distance_km": 489.21,
+          "delay_mean": 17.1,
+          "delay_median": 13.0,
+          "stop_count": 172,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "TRVL",
+          "seq": 94,
+          "distance_km": 497.23,
+          "delay_mean": 25.8,
+          "delay_median": 13.0,
+          "stop_count": 172,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "CNGR",
+          "seq": 95,
+          "distance_km": 506.58,
+          "delay_mean": 17.6,
+          "delay_median": 13.0,
+          "stop_count": 172,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "MVLK",
+          "seq": 97,
+          "distance_km": 518.96,
+          "delay_mean": 17.3,
+          "delay_median": 13.0,
+          "stop_count": 172,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "KYJ",
+          "seq": 98,
+          "distance_km": 526.73,
+          "delay_mean": 17.1,
+          "delay_median": 13.5,
+          "stop_count": 178,
+          "halts_here": 1.0,
+          "platform": 4
+        },
+        {
+          "station_code": "KPY",
+          "seq": 100,
+          "distance_km": 540.16,
+          "delay_mean": 17.2,
+          "delay_median": 15.0,
+          "stop_count": 191,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "STKT",
+          "seq": 101,
+          "distance_km": 548.07,
+          "delay_mean": 18.7,
+          "delay_median": 16.0,
+          "stop_count": 197,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "QLN",
+          "seq": 104,
+          "distance_km": 567.39,
+          "delay_mean": 36.0,
+          "delay_median": 15.0,
+          "stop_count": 167,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "MYY",
+          "seq": 106,
+          "distance_km": 576.97,
+          "delay_mean": 1536.0,
+          "delay_median": 1536.0,
+          "stop_count": 1,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "PVU",
+          "seq": 107,
+          "distance_km": 579.94,
+          "delay_mean": 21.9,
+          "delay_median": 19.0,
+          "stop_count": 206,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "VAK",
+          "seq": 110,
+          "distance_km": 591.11,
+          "delay_mean": 23.7,
+          "delay_median": 21.0,
+          "stop_count": 207,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "CRY",
+          "seq": 113,
+          "distance_km": 603.46,
+          "delay_mean": 23.0,
+          "delay_median": 20.0,
+          "stop_count": 199,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "MQU",
+          "seq": 115,
+          "distance_km": 611.03,
+          "delay_mean": 10.0,
+          "delay_median": 10.0,
+          "stop_count": 1,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KZK",
+          "seq": 117,
+          "distance_km": 618.84,
+          "delay_mean": 24.9,
+          "delay_median": 22.0,
+          "stop_count": 207,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "TVP",
+          "seq": 120,
+          "distance_km": 629.52,
+          "delay_mean": 36.4,
+          "delay_median": 26.0,
+          "stop_count": 205,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "TVC",
+          "seq": 121,
+          "distance_km": 632.0,
+          "delay_mean": 45.3,
+          "delay_median": 27.0,
+          "stop_count": 200,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "NYY",
+          "seq": 124,
+          "distance_km": 649.26,
+          "delay_mean": 41.9,
+          "delay_median": 42.0,
+          "stop_count": 205,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "PASA",
+          "seq": 127,
+          "distance_km": 661.73,
+          "delay_mean": 42.4,
+          "delay_median": 40.0,
+          "stop_count": 207,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "KZT",
+          "seq": 129,
+          "distance_km": 670.06,
+          "delay_mean": 55.2,
+          "delay_median": 45.0,
+          "stop_count": 203,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "ERL",
+          "seq": 131,
+          "distance_km": 684.89,
+          "delay_mean": 51.7,
+          "delay_median": 49.0,
+          "stop_count": 199,
+          "halts_here": 1.0,
+          "platform": 2
+        },
+        {
+          "station_code": "VRLR",
+          "seq": 132,
+          "distance_km": 692.58,
+          "delay_mean": 31.0,
+          "delay_median": 31.0,
+          "stop_count": 1,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "NJT",
+          "seq": 133,
+          "distance_km": 698.3,
+          "delay_mean": 55.7,
+          "delay_median": 52.0,
+          "stop_count": 181,
+          "halts_here": 1.0,
+          "platform": 1
+        },
+        {
+          "station_code": "XX-NCJB",
+          "seq": 134,
+          "distance_km": 702.55,
+          "delay_mean": 40.3,
+          "delay_median": 24.0,
+          "stop_count": 3,
+          "halts_here": 0.0,
+          "platform": 1
+        },
+        {
+          "station_code": "NCJ",
+          "seq": 135,
+          "distance_km": 703.33,
+          "delay_mean": 49.9,
+          "delay_median": 49.0,
+          "stop_count": 184,
+          "halts_here": 1.0,
+          "platform": 3
+        },
+        {
+          "station_code": "CAPE",
+          "seq": 137,
+          "distance_km": 718.78,
+          "delay_mean": 22.2,
+          "delay_median": 10.5,
+          "stop_count": 26,
+          "halts_here": 1.0,
+          "platform": 1
+        }
+      ]
+    }
+  },
+  "train_info": [
+    {
+      "train_no": 12617,
+      "train_name": "MANGLADWEEP EXP",
+      "train_type": "SUF"
+    },
+    {
+      "train_no": 12625,
+      "train_name": "KERALA SF EXP",
+      "train_type": "SUF"
+    },
+    {
+      "train_no": 16346,
+      "train_name": "Lokmanya Tilak Terminus NETHRAVATHI EXP",
+      "train_type": "MEX"
+    },
+    {
+      "train_no": 12623,
+      "train_name": "MAS TVC SF MAIL",
+      "train_type": "SUF"
+    },
+    {
+      "train_no": 16649,
+      "train_name": "PARASURAM EXP",
+      "train_type": "MEX"
+    }
+  ],
+  "analytics": {
+    "by_time": {
+      "evening": {
+        "mean": 29.92,
+        "median": 21.0,
+        "count": 40678
+      },
+      "morning": {
+        "mean": 40.74,
+        "median": 24.0,
+        "count": 66146
+      },
+      "night": {
+        "mean": 34.67,
+        "median": 21.0,
+        "count": 47504
+      },
+      "noon": {
+        "mean": 34.62,
+        "median": 18.0,
+        "count": 43316
+      }
+    },
+    "by_weekend": {
+      "Fri": {
+        "mean": 36.25,
+        "median": 21.0,
+        "count": 28198
+      },
+      "Mon": {
+        "mean": 35.71,
+        "median": 22.0,
+        "count": 28612
+      },
+      "Sat": {
+        "mean": 35.56,
+        "median": 22.0,
+        "count": 28298
+      },
+      "Sun": {
+        "mean": 35.75,
+        "median": 21.0,
+        "count": 27977
+      },
+      "Thu": {
+        "mean": 34.45,
+        "median": 21.0,
+        "count": 28000
+      },
+      "Tue": {
+        "mean": 37.86,
+        "median": 21.0,
+        "count": 28452
+      },
+      "Wed": {
+        "mean": 34.37,
+        "median": 21.0,
+        "count": 28107
+      }
+    },
+    "by_holiday": {
+      "0": {
+        "mean": 35.66,
+        "median": 21.0,
+        "count": 186718
+      },
+      "1": {
+        "mean": 36.64,
+        "median": 20.0,
+        "count": 10926
+      }
+    },
+    "by_train": {
+      "12617": {
+        "mean": 38.29,
+        "median": 23.0,
+        "count": 65175
+      },
+      "12623": {
+        "mean": 24.89,
+        "median": 18.0,
+        "count": 26788
+      },
+      "12625": {
+        "mean": 36.96,
+        "median": 18.0,
+        "count": 55586
+      },
+      "16346": {
+        "mean": 39.23,
+        "median": 28.0,
+        "count": 38826
+      },
+      "16649": {
+        "mean": 28.27,
+        "median": 22.0,
+        "count": 11269
+      }
+    },
+    "top_delayed_stations": {
+      "NZM": {
+        "mean": 105.3,
+        "median": 39.5,
+        "count": 1712
+      },
+      "FDB": {
+        "mean": 86.4,
+        "median": 39.0,
+        "count": 2082
+      },
+      "WL": {
+        "mean": 76.96,
+        "median": 69.0,
+        "count": 1573
+      },
+      "KKW": {
+        "mean": 74.01,
+        "median": 69.0,
+        "count": 1638
+      },
+      "MTJ": {
+        "mean": 72.52,
+        "median": 32.0,
+        "count": 3184
+      },
+      "AGC": {
+        "mean": 67.8,
+        "median": 27.0,
+        "count": 2603
+      },
+      "KNW": {
+        "mean": 64.01,
+        "median": 43.0,
+        "count": 638
+      },
+      "SGR": {
+        "mean": 63.98,
+        "median": 52.0,
+        "count": 891
+      },
+      "KRMI": {
+        "mean": 62.87,
+        "median": 55.0,
+        "count": 948
+      },
+      "MRA": {
+        "mean": 62.39,
+        "median": 36.0,
+        "count": 1679
+      },
+      "RDM": {
+        "mean": 61.65,
+        "median": 53.0,
+        "count": 1540
+      },
+      "CHI": {
+        "mean": 60.35,
+        "median": 51.5,
+        "count": 2434
+      },
+      "GWL": {
+        "mean": 59.71,
+        "median": 32.0,
+        "count": 3217
+      },
+      "THVM": {
+        "mean": 58.98,
+        "median": 51.0,
+        "count": 2546
+      },
+      "KHED": {
+        "mean": 58.65,
+        "median": 50.0,
+        "count": 1896
+      }
+    },
+    "overall_stats": {
+      "total_records": 197644,
+      "mean_delay": 35.71,
+      "median_delay": 21.0,
+      "std_delay": 69.59,
+      "max_delay": 3094.0,
+      "min_delay": 2.0
+    }
+  },
+  "kerala_holidays": [
+    "02/01/2020",
+    "26/01/2020",
+    "21/02/2020",
+    "09/04/2020",
+    "10/04/2020",
+    "12/04/2020",
+    "14/04/2020",
+    "01/05/2020",
+    "24/05/2020",
+    "20/07/2020",
+    "31/07/2020",
+    "15/08/2020",
+    "28/08/2020",
+    "29/08/2020",
+    "30/08/2020",
+    "31/08/2020",
+    "01/09/2020",
+    "02/09/2020",
+    "10/09/2020",
+    "21/09/2020",
+    "02/10/2020",
+    "24/10/2020",
+    "26/10/2020",
+    "29/10/2020",
+    "14/11/2020",
+    "25/12/2020",
+    "02/01/2021",
+    "26/01/2021",
+    "21/02/2021",
+    "09/04/2021",
+    "10/04/2021",
+    "12/04/2021",
+    "14/04/2021",
+    "01/05/2021",
+    "24/05/2021",
+    "20/07/2021",
+    "31/07/2021",
+    "15/08/2021",
+    "28/08/2021",
+    "29/08/2021",
+    "30/08/2021",
+    "31/08/2021",
+    "01/09/2021",
+    "02/09/2021",
+    "10/09/2021",
+    "21/09/2021",
+    "02/10/2021",
+    "24/10/2021",
+    "26/10/2021",
+    "29/10/2021"
+  ],
+  "top_features": [
+    {
+      "feature": "previous_delay",
+      "importance": 0.7170449507267278
+    },
+    {
+      "feature": "previous_distance_diff",
+      "importance": 0.2086596961503115
+    },
+    {
+      "feature": "distance_km",
+      "importance": 0.021646807266942434
+    },
+    {
+      "feature": "sch_arrival_hour",
+      "importance": 0.009269044879980906
+    },
+    {
+      "feature": "seq",
+      "importance": 0.0068271307805703365
+    },
+    {
+      "feature": "station_code_WL",
+      "importance": 0.005256993288568803
+    },
+    {
+      "feature": "Time_morning",
+      "importance": 0.004235786137857886
+    },
+    {
+      "feature": "platform",
+      "importance": 0.0025932190146312523
+    },
+    {
+      "feature": "halts_here",
+      "importance": 0.002251907525081507
+    },
+    {
+      "feature": "weekend_Tue",
+      "importance": 0.002220136220854346
+    },
+    {
+      "feature": "train_no",
+      "importance": 0.001968055892813051
+    },
+    {
+      "feature": "weekend_Thu",
+      "importance": 0.0017626274847566412
+    },
+    {
+      "feature": "weekend_Sat",
+      "importance": 0.0017003678252621342
+    },
+    {
+      "feature": "station_code_OKAC",
+      "importance": 0.001376841326129124
+    },
+    {
+      "feature": "station_code_MAJN",
+      "importance": 0.0011638575101309738
+    },
+    {
+      "feature": "station_code_KKW",
+      "importance": 0.0007319958283304304
+    },
+    {
+      "feature": "station_code_NZM",
+      "importance": 0.0006553037828125967
+    },
+    {
+      "feature": "station_code_KNW",
+      "importance": 0.000652643244903631
+    },
+    {
+      "feature": "station_code_CD",
+      "importance": 0.000625022403070218
+    },
+    {
+      "feature": "is_holiday",
+      "importance": 0.0006072889686119505
+    }
+  ],
+  "metrics": {
+    "Linear Regression": {
+      "r2": 0.6151,
+      "mae": 13.28,
+      "rmse": 45.27
+    },
+    "Random Forest Regressor": {
+      "r2": 0.8009,
+      "mae": 8.51,
+      "rmse": 32.56
+    }
+  },
+  "trained_at": "2026-10-28 21:15:26"
+}
