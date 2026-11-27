@@ -171,6 +171,47 @@ Source: [`notebooks/Train_Time_Delay_Prediction_(ML_Project)_(1) (3).ipynb`](not
 
 **How to interpret the results:** these are stored notebook results, not newly reproduced benchmarks or measured live-service accuracy. A random row split can share related journey patterns across training and test sets; evaluation on held-out journeys and later dates is needed to assess future-trip generalization.
 
+### Train-wise evaluation
+
+The second notebook examines prediction errors **by train number**, making route-level performance visible alongside aggregate scores. Its saved test output covers **train 16346** and contains **25,522 station observations**.
+
+| Train number | Recorded test observations | Random Forest R² | MAE, minutes | Evaluation coverage |
+| --- | ---: | ---: | ---: | --- |
+| 12625 | — | — | — | No test-group result recorded in this experiment |
+| 16306 | — | — | — | No test-group result recorded in this experiment |
+| 16325 | — | — | — | No test-group result recorded in this experiment |
+| **16346** | **25,522** | **0.6987** | **6.70** | Recorded test group |
+
+#### Model comparison on the recorded test group
+
+| Model | R² ↑ | MAE, minutes ↓ |
+| --- | ---: | ---: |
+| Linear Regression | 0.3673 | 10.45 |
+| **Random Forest** | 0.6987 | **6.70** |
+| XGBoost | 0.4260 | 7.27 |
+| LightGBM | **0.8225** | 7.70 |
+
+**Random Forest has the lowest average absolute error in this experiment; LightGBM has the highest R².** MAE expresses the average error in minutes, while R² measures performance relative to predicting the test-set mean.
+
+#### Random Forest error distribution for train 16346
+
+| Error measure | Recorded value |
+| --- | ---: |
+| Minimum absolute error | 0.000918 minutes |
+| Mean absolute error | 6.703669 minutes |
+| Maximum absolute error | 1,017.08 minutes |
+| Predictions with absolute error above 1 minute | 21,863 |
+| Predictions with absolute error above 2 minutes | 18,397 |
+| Predictions with absolute error above 5 minutes | 10,656 |
+
+The threshold counts overlap: errors above five minutes are also counted above two and one minute. The large maximum error shows why average performance should be read alongside the error distribution.
+
+**Evaluation method:** the notebook orders data by train, journey date, and station sequence, then calls `train_test_split(..., test_size=0.2, shuffle=False)`. This is an ordered row holdout, not a guaranteed train-disjoint or journey-disjoint split; importing `GroupShuffleSplit` does not apply it. The saved grouped outputs contain only encoded train `3`, mapped to `16346`, so these results do not establish performance on unseen trains.
+
+This experiment uses a **120-tree Random Forest** with `max_depth=None`, `min_samples_split=5`, `min_samples_leaf=2`, and `max_features=0.8`. It is a separate experiment from the 100-tree live-model artifact described above.
+
+Source: [train-wise evaluation notebook](notebooks/data/Train_Time_Delay_Prediction_%28ML_Project%29_%281%29%20%288%29.ipynb), including its model comparison and “Granular Model Evaluation per Train Route” sections. Values are taken from saved notebook outputs; models were not retrained for this documentation update.
+
 ## Quick start
 
 ### 1. Clone with model artifacts
