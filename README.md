@@ -21,9 +21,21 @@ Predict train arrival delays from historical running patterns, live observations
 
 ## Overview
 
-**RailCast** is an end-to-end machine learning project for estimating Indian Railways train arrival delays. It brings together historical data preparation, regression experiments, a live prediction API, and interactive interfaces.
+**RailCast** estimates how many minutes a train will be delayed at a selected station. It combines historical running patterns, recent station observations, timetable context, and a FastAPI inference service.
+
+**Try it:** open the [live app](https://rail-cast.vercel.app/), find a train, choose an upcoming station, and request its predicted delay and arrival time.
 
 The prediction task is **supervised regression**: estimate `delay_arrival_min`, a continuous delay in minutes. Where a scheduled arrival timestamp is available, the API also calculates an estimated arrival clock time.
+
+| Latest notebook at a glance | Recorded result |
+| --- | --- |
+| Data after cleaning | 127,610 observations across four trains |
+| Encoded inputs | 147 features |
+| Random Forest test MAE | **5.93 minutes** |
+| Random Forest test R² | **0.8355** |
+| Random Forest mean 3-fold CV R² | **0.8517** |
+
+These are offline experiment results. See [ML model](#ml-model) for the distinction between the latest notebook and the current API artifact.
 
 | Experience | What it provides | Entry point |
 | --- | --- | --- |
@@ -44,6 +56,8 @@ The prediction task is **supervised regression**: estimate `delay_arrival_min`, 
 **A train's recent journey provides context for its next arrival.** RailCast's key ML approach is to preserve station order and turn recent delay observations into features for station-level prediction. This lets the model learn how earlier delays relate to delay at a later stop.
 
 ### How the sequence becomes a prediction
+
+During training, the notebook groups records by `(train_no, date)` before computing lag features, using the assumption that the date identifies a journey. This keeps earlier-stop features within their journey group.
 
 1. **Order the route:** sort station records by stop sequence before calculating lagged inputs.
 2. **Read observed delays:** use available observations from passed and current stations.
@@ -98,41 +112,50 @@ The live integration currently calls `api.irctc.dev` for live status and timetab
 
 ## ML model
 
-### Live prediction model
+### Latest experiment and current API model
 
-The FastAPI application loads **`src/ml/model.pkl`**, a scikit-learn `RandomForestRegressor`. The following settings were inspected directly from the saved artifact:
+The latest notebook compares **Linear Regression, Random Forest, XGBoost, and LightGBM**. Its Random Forest has the lowest recorded test MAE. The API loads a separately saved Random Forest from `src/ml/model.pkl`.
 
-| Property | Value |
-| --- | --- |
-| Target | Arrival delay in minutes (`delay_arrival_min`) |
-| Estimator | Random Forest Regressor |
-| Trees | 100 |
-| Maximum tree depth | 20 |
-| Minimum samples to split / per leaf | 2 / 1 |
-| Split criterion | Squared error |
-| Bootstrap sampling | Enabled |
-| Features considered per split | `max_features=1.0` — all input features |
-| Random seed | 42 |
-| Input dimensions | 147: 16 non-station features + 131 station indicators |
-| Artifact size | Approximately 124.32 MiB, stored in Git LFS |
-| Runtime compatibility | Python 3.12 and scikit-learn 1.6.1 |
+| Setting | Latest notebook Random Forest | Current API Random Forest |
+| --- | --- | --- |
+| Source | [Analysis notebook][analysis-notebook], `model2` | `src/ml/model.pkl` |
+| Trees | 120 | 100 |
+| Maximum depth | Unlimited (`None`) | 20 |
+| Minimum samples to split | 2 | 2 |
+| Minimum samples per leaf | 1 | 1 |
+| Feature fraction per split | 0.8 | 1.0 |
+| Random seed | 42 | 42 |
+| Parallel jobs | All available cores (`-1`) | Default (`None`) |
 
-Each tree learns nonlinear relationships between a train's context and its arrival delay. The forest averages predictions across its trees. The live model receives encoded tabular features directly, without a separate scaler.
+The notebook's model-export cell is commented out. Updating the notebook **does not replace the API artifact** or establish that the public deployment serves the new experiment. The checked-in API artifact has 147 inputs and is approximately 124.32 MiB, stored through Git LFS. Its documented runtime is Python 3.12 with scikit-learn 1.6.1.
+
+Each tree learns relationships between train context and arrival delay; the forest averages their predictions. The live model receives encoded tabular features directly, without a separate scaler.
 
 ### Data and preprocessing
 
-The live-model workflow uses four train datasets: **12625, 16306, 16325, and 16346**. Its preprocessing documentation records **127,610 cleaned rows** after reported-row filtering, duplicate removal, and journey grouping. Training CSVs and notebook experiments are included under `notebooks/`.
+The [latest notebook][analysis-notebook] downloads train CSVs from the Hugging Face dataset identified in its code as `yadavsaurabh/indian-railways-runs`. Its saved execution successfully loads four trains:
 
-The preparation workflow includes:
+| Train | Service name used in the app | Cleaned observations |
+| --- | --- | ---: |
+| 12625 | Kerala SF Express | 55,586 |
+| 16306 | Kannur-Ernakulam Intercity | 23,992 |
+| 16325 | Nilambur Road-Kottayam Express | 9,206 |
+| 16346 | Nethravathi Express | 38,826 |
+| **Total** | **Four train services** | **127,610** |
 
-1. Filter usable reported observations and remove duplicate records.
-2. Order stops within train journeys before calculating historical features.
-3. Normalize platform values and handle missing inputs.
-4. Derive lagged delays, inter-station distance, and timetable interval features.
-5. Encode train identifiers and train types; one-hot encode station codes.
-6. Align inference columns to the saved model's `feature_names_in_`.
+Two additional download attempts fail in the recorded execution and are not included in this coverage.
 
-[`src/ml/preprocessing.json`](src/ml/preprocessing.json) stores **475 timetable-interval categories** and training station-sequence mappings. These mappings must be regenerated alongside the model when retraining.
+```text
+173,636 raw rows
+    -> 128,123 reported rows with a recorded arrival delay
+    -> remove 513 duplicate rows
+    -> 127,610 cleaned observations
+    -> engineer and encode 147 model features
+```
+
+Preprocessing orders stops within `(train_no, date)` journey groups, normalizes platform values, handles missing data, and derives delay history and calendar features. It encodes train/type categories and one-hot encodes stations. The target arrival delay and current departure delay are excluded from the predictor matrix.
+
+The current API's [`preprocessing.json`](src/ml/preprocessing.json) stores **475 timetable-interval categories** and training station-sequence mappings. These mappings belong to the existing runtime artifact and must remain aligned with that model when it is replaced.
 
 ### Feature groups
 
@@ -144,73 +167,47 @@ The preparation workflow includes:
 | Calendar and time | `is_weekend`, `month`, `sch_arrival_hour` | Represent temporal context |
 | Station identity | 131 `station_code_*` indicators | Represent station-specific patterns |
 
-**Leading feature importances in the live-model artifact:**
-
-| Feature | Impurity-based importance |
-| --- | ---: |
-| Previous arrival delay | 72.07% |
-| Average of the last three arrival delays | 7.89% |
-| Distance from origin | 3.06% |
-| Distance from previous stop | 1.80% |
-| Encoded timetable interval | 1.64% |
-
-These values describe how the fitted forest uses features; they do not establish causal effects.
-
 ## Evaluation results
 
-### Live-model notebook experiments
+All results below come from saved outputs in the [latest analysis notebook][analysis-notebook]. They replace the previous notebook's results.
 
-The main notebook records an **80/20 random train/test split** with `random_state=42` and the following saved outputs:
+### Evaluation setup
 
-| Experiment | Test R² | MAE, minutes | RMSE, minutes |
+| Item | Recorded configuration |
+| --- | --- |
+| Holdout method | Random 80/20 row split, `random_state=42` |
+| Training observations | 102,088 |
+| Test observations | 25,522 |
+| Cross-validation | Three folds on the training partition |
+| Primary error measure | Mean absolute error (MAE), in minutes |
+
+The executed split is `train_test_split(x, y, test_size=.2, random_state=42)`. Although a notebook heading describes a group-based split, the code does not use `GroupShuffleSplit`. The train-wise analysis below groups test errors by train; it does not hold out entire train groups.
+
+### Model comparison
+
+| Model | Test R² | Test MAE, minutes | Mean 3-fold CV R² |
 | --- | ---: | ---: | ---: |
-| **Random Forest — exported as `model2`** | **0.8339** | **6.26** | Not recorded here |
-| LightGBM experiment | 0.8528 | 6.30 | 25.86 |
+| Linear Regression | 0.8066 | 7.73 | Not recorded |
+| **Random Forest** | **0.8355** | **5.93** | **0.8517** |
+| XGBoost | 0.7893 | 6.95 | 0.7952 |
+| LightGBM | **0.8552** | 7.35 | 0.8437 |
 
-Source: [`notebooks/Train_Time_Delay_Prediction_(ML_Project)_(1) (3).ipynb`](notebooks/Train_Time_Delay_Prediction_%28ML_Project%29_%281%29%20%283%29.ipynb). The notebook exports `model2`, the Random Forest, rather than its LightGBM experiment.
+**Random Forest achieves the lowest test MAE and highest recorded mean cross-validation R². LightGBM achieves the highest holdout R².** Lower MAE means smaller errors in minutes; higher R² means better performance relative to predicting the evaluation set's mean. R² is not a percentage of correct predictions.
 
-**How to interpret the results:** these are stored notebook results, not newly reproduced benchmarks or measured live-service accuracy. A random row split can share related journey patterns across training and test sets; evaluation on held-out journeys and later dates is needed to assess future-trip generalization.
+### Train-wise Random Forest evaluation
 
-### Train-wise evaluation
+The new notebook records error analysis for **all four train services**, replacing the older single-train evaluation.
 
-The second notebook examines prediction errors **by train number**, making route-level performance visible alongside aggregate scores. Its saved test output covers **train 16346** and contains **25,522 station observations**.
+| Train | Mean absolute error, minutes | Maximum absolute error, minutes | Errors above 5 minutes |
+| --- | ---: | ---: | ---: |
+| 12625 | 7.47 | 1,357.21 | 4,525 |
+| 16306 | 3.62 | 1,454.33 | 578 |
+| **16325** | **1.64** | 88.35 | 92 |
+| 16346 | 6.17 | 1,465.99 | 2,862 |
 
-| Train number | Recorded test observations | Random Forest R² | MAE, minutes | Evaluation coverage |
-| --- | ---: | ---: | ---: | --- |
-| 12625 | — | — | — | No test-group result recorded in this experiment |
-| 16306 | — | — | — | No test-group result recorded in this experiment |
-| 16325 | — | — | — | No test-group result recorded in this experiment |
-| **16346** | **25,522** | **0.6987** | **6.70** | Recorded test group |
+Train **16325** has the lowest recorded MAE, while **12625** has the highest. The threshold column contains counts, not rates: route sample sizes differ, so counts alone should not be used to rank routes. Large maximum errors show why the average does not describe every prediction.
 
-#### Model comparison on the recorded test group
-
-| Model | R² ↑ | MAE, minutes ↓ |
-| --- | ---: | ---: |
-| Linear Regression | 0.3673 | 10.45 |
-| **Random Forest** | 0.6987 | **6.70** |
-| XGBoost | 0.4260 | 7.27 |
-| LightGBM | **0.8225** | 7.70 |
-
-**Random Forest has the lowest average absolute error in this experiment; LightGBM has the highest R².** MAE expresses the average error in minutes, while R² measures performance relative to predicting the test-set mean.
-
-#### Random Forest error distribution for train 16346
-
-| Error measure | Recorded value |
-| --- | ---: |
-| Minimum absolute error | 0.000918 minutes |
-| Mean absolute error | 6.703669 minutes |
-| Maximum absolute error | 1,017.08 minutes |
-| Predictions with absolute error above 1 minute | 21,863 |
-| Predictions with absolute error above 2 minutes | 18,397 |
-| Predictions with absolute error above 5 minutes | 10,656 |
-
-The threshold counts overlap: errors above five minutes are also counted above two and one minute. The large maximum error shows why average performance should be read alongside the error distribution.
-
-**Evaluation method:** the notebook orders data by train, journey date, and station sequence, then calls `train_test_split(..., test_size=0.2, shuffle=False)`. This is an ordered row holdout, not a guaranteed train-disjoint or journey-disjoint split; importing `GroupShuffleSplit` does not apply it. The saved grouped outputs contain only encoded train `3`, mapped to `16346`, so these results do not establish performance on unseen trains.
-
-This experiment uses a **120-tree Random Forest** with `max_depth=None`, `min_samples_split=5`, `min_samples_leaf=2`, and `max_features=0.8`. It is a separate experiment from the 100-tree live-model artifact described above.
-
-Source: [train-wise evaluation notebook](notebooks/data/Train_Time_Delay_Prediction_%28ML_Project%29_%281%29%20%288%29.ipynb), including its model comparison and “Granular Model Evaluation per Train Route” sections. Values are taken from saved notebook outputs; models were not retrained for this documentation update.
+These are stored offline results, not a fresh benchmark or measured live-app accuracy. Related journey rows can occur on both sides of the random split, and preprocessing occurs before splitting. These scores therefore do not establish generalization to entirely unseen journeys or trains.
 
 ## Quick start
 
@@ -290,27 +287,23 @@ Prediction responses include `train_no`, `station_code`, `predicted_delay_arriva
 
 Common errors include `400` when no live report has been fetched, `404` when the station is missing from the latest report, and `422` when its inputs cannot be matched to training categories. Provider failures and missing credentials return explanatory HTTP errors.
 
-## Repository structure
+## Project guide
 
-```text
-RailCast/
-├── src/
-│   ├── main.py                 # FastAPI application and model loading
-│   ├── routes/                 # Live data and prediction route modules
-│   ├── services/               # Feature engineering and inference
-│   ├── schemas/                # Pydantic schema definitions
-│   ├── depends/                # Shared report state and dependencies
-│   └── ml/                     # Live model and preprocessing mappings
-├── frontend/                   # HTML, CSS, JavaScript, and visual assets
-├── models/                     # Additional model artifacts and metadata
-├── notebooks/                  # Training experiments and CSV datasets
-├── presentation/               # Slides and supporting project documentation
-├── tests/                      # Prediction behavior tests
-├── model.pkl                   # Additional experiment artifact; not the live API model
-├── requirements.txt            # Application dependencies
-├── .gitattributes              # Git LFS rules for model formats
-└── .gitignore                  # Local environments, secrets, and cache exclusions
-```
+| Location | What to find |
+| --- | --- |
+| [Latest analysis notebook][analysis-notebook] | EDA, sequential features, model comparison, cross-validation, and train-wise results |
+| [`src/main.py`](src/main.py) | API startup, model loading, and frontend serving |
+| [`src/routes/live_data.py`](src/routes/live_data.py) | Provider requests and timetable/live-stop matching |
+| [`src/services/`](src/services/) | Feature construction and prediction logic |
+| [`src/ml/`](src/ml/) | Current API model and preprocessing mappings |
+| [`frontend/`](frontend/) | Web interface and assets |
+| [`notebooks/data/`](notebooks/data/) | Dataset files and an earlier analysis notebook |
+| [`models/`](models/) | Additional experiment artifacts and metadata |
+| [`presentation/`](presentation/) | Project slides and supporting material |
+| [`requirements.txt`](requirements.txt) | Application dependencies |
+| [`.gitattributes`](.gitattributes) | Git LFS rules for model artifacts |
+
+The latest notebook is the source for this page's evaluation results. The older notebook remains available for reference; its different split and scores are not mixed into the current comparison.
 
 ---
 
@@ -323,3 +316,5 @@ RailCast/
 *Historical patterns. Live context. More informed arrival estimates.*
 
 </div>
+
+[analysis-notebook]: notebooks/Train_Time_Delay_Prediction_%28ML_Project%29_%281%29%20%2811%29.ipynb
